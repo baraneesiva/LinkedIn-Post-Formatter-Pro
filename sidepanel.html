@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LinkedIn Content Formatter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="lockOverlay">
+    <div style="padding: 20px;">
+      <p>🚀 <strong>Please open LinkedIn</strong></p>
+      <small>The formatter activates once you are on the LinkedIn portal.</small>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pane editor">
+      <div class="header">
+        <h3 id="statusLabel"></h3> 
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button id="clearBtn" type="button" style="background:none; border:none; color:#cc0000; cursor:pointer; font-size:12px; font-weight:600;">[Clear All]</button>
+          <span id="charCount">0 / 3000</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="group">
+          <button id="boldBtn" title="Bold"><b>B</b></button>
+          <button id="italicBtn" title="Italic"><i>I</i></button>
+          <button id="boldItalicBtn" title="Bold Italic"><b><i>BI</i></b></button>
+        </div>
+        <div id="emojiPicker" class="group"></div>
+      </div>
+
+      <textarea id="postInput" placeholder="Write your content here..."></textarea>
+      <button id="copyBtn" class="primary-btn">Copy for LinkedIn</button>
+
+      <div class="collapsible-wrapper">
+        <button id="togglePreview" class="toggle-btn" type="button">Show Preview ▼</button>
+        <div id="previewContent" class="content-collapsed">
+          <div class="linkedin-card">
+            <div class="user-info">
+              <div class="avatar"></div>
+              <div><strong>You</strong><br><small>Professional</small></div>
+            </div>
+            <div id="previewText" class="post-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

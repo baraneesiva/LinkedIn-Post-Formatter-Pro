@@ -1,0 +1,404 @@
+/**
+ * PROJECT: LinkedIn Content Formatter V2.0
+ * FILE: style.css
+ * UPDATE: Enhanced Line-Height for Stable Underlines and Crisp Unicode Italics
+ */
+
+/* 1. BASE STYLES */
+body {
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f3f2ef;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 2. SITE-LOCKING OVERLAY */
+#lockOverlay {
+  display: none; 
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(243, 242, 239, 0.95);
+  z-index: 9999;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(2px);
+}
+
+body.locked #lockOverlay {
+  display: flex;
+}
+
+/* 3. MAIN CONTAINER */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.pane.editor {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* 4. FLEXIBLE TOOLBAR */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 4px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  border: 1px solid #eee;
+}
+
+.emoji-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji-btn:hover {
+  background: #e0e0e0;
+}
+
+.emoji-btn:first-child {
+  font-weight: bold;
+  color: #0a66c2;
+  border-right: 1px solid #ddd;
+  margin-right: 2px;
+  padding-right: 8px;
+}
+
+/* 5. FORMATTING BUTTONS */
+#boldBtn, #italicBtn, #underlineBtn, #strikeBtn, #superBtn, #subBtn {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* Specific Label Fixes for Toolbar Icons */
+#underlineBtn { text-decoration: underline; text-decoration-thickness: 2px; }
+#strikeBtn { text-decoration: line-through; }
+
+#boldBtn:hover, #italicBtn:hover, #underlineBtn:hover, 
+#strikeBtn:hover, #superBtn:hover, #subBtn:hover {
+  background: #f3f2ef;
+  border-color: #0a66c2;
+}
+
+#boldBtn:active, #italicBtn:active, #underlineBtn:active, 
+#strikeBtn:active, #superBtn:active, #subBtn:active {
+  background-color: #e8f3ff;
+  border-color: #0a66c2;
+  transform: translateY(1px);
+}
+
+#superBtn, #subBtn {
+  font-size: 16px !important;
+  font-weight: 600;
+}
+
+/* 6. INPUT AREA ENHANCEMENT */
+textarea#postInput {
+  flex: 1;
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  padding: 12px;
+  font-size: 15px; /* Bumped for Unicode clarity */
+  line-height: 1.6; /* Extra space for Macron Below underline */
+  resize: none;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
+/* 7. PRIMARY ACTION BUTTON */
+.primary-btn {
+  display: block;
+  width: 240px;
+  margin: 0 auto 5px auto;
+  padding: 12px;
+  background: #0a66c2;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 8. PREVIEW SECTION ENHANCEMENT */
+.collapsible-wrapper {
+  margin-top: auto;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  background: #fff;
+}
+
+.toggle-btn {
+  width: 100%;
+  background: #f3f2ef;
+  border: 1px solid #ddd;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a66c2;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.content-collapsed { display: none; }
+.content-show { display: block; max-height: 250px; overflow-y: auto; margin-top: 10px; }
+
+.linkedin-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+
+.user-info { display: flex; gap: 8px; margin-bottom: 10px; }
+.avatar { width: 32px; height: 32px; background: #ddd; border-radius: 50%; }
+
+.post-content { 
+  font-size: 14px; 
+  line-height: 1.8; /* Higher line-height to prevent overlapping lines */
+  white-space: pre-wrap; 
+  word-break: break-word; 
+}/**
+ * PROJECT: LinkedIn Content Formatter V2.0
+ * FILE: style.css
+ * UPDATE: Streamlined for Stable Bold & Italic Mappings
+ */
+
+/* 1. BASE STYLES */
+body {
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f3f2ef;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 2. SITE-LOCKING OVERLAY */
+#lockOverlay {
+  display: none; 
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(243, 242, 239, 0.95);
+  z-index: 9999;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(2px);
+}
+
+body.locked #lockOverlay {
+  display: flex;
+}
+
+/* 3. MAIN CONTAINER */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.pane.editor {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* 4. FLEXIBLE TOOLBAR */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 4px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  border: 1px solid #eee;
+}
+
+.emoji-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji-btn:hover {
+  background: #e0e0e0;
+}
+
+.emoji-btn:first-child {
+  font-weight: bold;
+  color: #0a66c2;
+  border-right: 1px solid #ddd;
+  margin-right: 2px;
+  padding-right: 8px;
+}
+
+/* 5. FORMATTING BUTTONS */
+#boldBtn, #italicBtn, #boldItalicBtn {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+/* New Bold+Italic Button Labeling */
+#boldItalicBtn {
+  font-weight: bold;
+  font-style: italic;
+  font-size: 13px !important;
+  width: 45px !important; /* Slightly wider for "BI" label */
+}
+
+#boldBtn:hover, #italicBtn:hover, #boldItalicBtn:hover {
+  background: #f3f2ef;
+  border-color: #0a66c2;
+}
+
+#boldBtn:active, #italicBtn:active, #boldItalicBtn:active {
+  background-color: #e8f3ff;
+  border-color: #0a66c2;
+  transform: translateY(1px);
+}
+
+/* 6. INPUT AREA ENHANCEMENT */
+textarea#postInput {
+  flex: 1;
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  padding: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: none;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
+/* 7. PRIMARY ACTION BUTTON */
+.primary-btn {
+  display: block;
+  width: 240px;
+  margin: 0 auto 5px auto;
+  padding: 12px;
+  background: #0a66c2;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 8. PREVIEW SECTION ENHANCEMENT */
+.collapsible-wrapper {
+  margin-top: auto;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  background: #fff;
+}
+
+.toggle-btn {
+  width: 100%;
+  background: #f3f2ef;
+  border: 1px solid #ddd;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a66c2;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.content-collapsed { display: none; }
+.content-show { display: block; max-height: 250px; overflow-y: auto; margin-top: 10px; }
+
+.linkedin-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+
+.user-info { display: flex; gap: 8px; margin-bottom: 10px; }
+.avatar { width: 32px; height: 32px; background: #ddd; border-radius: 50%; }
+
+.post-content { 
+  font-size: 14px; 
+  line-height: 1.6;
+  white-space: pre-wrap; 
+  word-break: break-word; 
+}
